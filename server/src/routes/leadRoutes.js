@@ -10,8 +10,10 @@ import {
 
 import upload from "../middleware/uploadMiddleware.js";
 import { importLeads } from "../controllers/importController.js";
+import { protect } from "../middleware/authMiddleware.js";
 
 const router = express.Router();
+router.use(protect);
 router.post("/import", upload.single("file"), importLeads);
 
 router.post("/", createLead);

@@ -65,7 +65,14 @@ export default function Sidebar({ activePage, setActivePage }) {
       </div>
 
       <div className="p-4 border-t border-slate-700">
-        <button className="flex items-center gap-3 px-3 py-3 text-slate-300 text-sm">
+        <button
+          onClick={() => setActivePage("Settings")}
+          className={`flex items-center gap-3 px-3 py-3 text-sm w-full rounded-lg ${
+            activePage === "Settings"
+              ? "bg-blue-600 text-white"
+              : "text-slate-300 hover:bg-slate-800"
+          }`}
+        >
           <Settings size={19} />
           Settings
         </button>

@@ -5,6 +5,12 @@ import helmet from "helmet";
 import morgan from "morgan";
 import rateLimit from "express-rate-limit";
 import leadRoutes from "./routes/leadRoutes.js";
+import authRoutes from "./routes/authRoutes.js";
+import campaignRoutes from "./routes/campaignRoutes.js";
+import emailValidationRoutes from "./routes/emailValidationRoutes.js";
+import aiClassificationRoutes from "./routes/aiClassificationRoutes.js";
+import emailTemplateRoutes from "./routes/emailTemplateRoutes.js";
+import campaignRoutes from "./routes/campaignRoutes.js";
 
 import connectDB from "./config/db.js";
 
@@ -37,11 +43,21 @@ app.get("/api/health", (req, res) => {
     message: "Export Buyer Dashboard API is running",
   });
 });
+app.use("/api/auth", authRoutes);
 app.use("/api/leads", leadRoutes);
+app.use("/api/campaigns", campaignRoutes);
+app.use("/api/email-validation", emailValidationRoutes);
+app.use("/api/ai-classification", aiClassificationRoutes);
+app.use("/api/email-templates", emailTemplateRoutes);
+app.use("/api/campaigns", campaignRoutes);
 
 const PORT = process.env.PORT || 5000;
 
 const startServer = async () => {
+  if (!process.env.JWT_SECRET) {
+    throw new Error("JWT_SECRET is not configured");
+  }
+
   await connectDB();
 
   app.listen(PORT, () => {

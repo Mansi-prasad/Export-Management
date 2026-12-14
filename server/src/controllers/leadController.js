@@ -3,7 +3,7 @@ import Lead from "../models/Lead.js";
 // CREATE LEAD
 export const createLead = async (req, res) => {
   try {
-    const lead = await Lead.create(req.body);
+    const lead = await Lead.create({ ...req.body, owner: req.user._id });
 
     res.status(201).json({
       success: true,
@@ -30,7 +30,7 @@ export const getLeads = async (req, res) => {
       emailStatus,
     } = req.query;
 
-    const filter = {};
+    const filter = { owner: req.user._id };
 
     if (search) {
       filter.$or = [
@@ -75,7 +75,10 @@ export const getLeads = async (req, res) => {
 // GET SINGLE LEAD
 export const getLeadById = async (req, res) => {
   try {
-    const lead = await Lead.findById(req.params.id);
+    const lead = await Lead.findOne({
+      _id: req.params.id,
+      owner: req.user._id,
+    });
 
     if (!lead) {
       return res.status(404).json({
@@ -99,10 +102,11 @@ export const getLeadById = async (req, res) => {
 // UPDATE LEAD
 export const updateLead = async (req, res) => {
   try {
-    const lead = await Lead.findByIdAndUpdate(req.params.id, req.body, {
-      new: true,
-      runValidators: true,
-    });
+    const lead = await Lead.findOneAndUpdate(
+      { _id: req.params.id, owner: req.user._id },
+      req.body,
+      { new: true, runValidators: true },
+    );
 
     if (!lead) {
       return res.status(404).json({
@@ -127,7 +131,10 @@ export const updateLead = async (req, res) => {
 // DELETE LEAD
 export const deleteLead = async (req, res) => {
   try {
-    const lead = await Lead.findByIdAndDelete(req.params.id);
+    const lead = await Lead.findOneAndDelete({
+      _id: req.params.id,
+      owner: req.user._id,
+    });
 
     if (!lead) {
       return res.status(404).json({

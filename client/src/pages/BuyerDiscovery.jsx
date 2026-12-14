@@ -3,7 +3,6 @@ import {
   Upload,
   FileSpreadsheet,
   Download,
-  CheckCircle,
   AlertCircle,
   X,
  MoveUpRight

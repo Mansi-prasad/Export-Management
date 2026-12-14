@@ -1,7 +1,10 @@
 
 import { Search, Bell, UserCircle } from "lucide-react";
+import { useAuth } from "../../context/useAuth";
 
 export default function Header() {
+  const { user, logout } = useAuth();
+
   return (
     <header className="h-20 bg-white border-b border-slate-200 flex items-center justify-between px-8">
       <div>
@@ -31,9 +34,15 @@ export default function Header() {
         <div className="flex items-center gap-2">
           <UserCircle size={32} className="text-blue-600" />
           <div className="hidden sm:block">
-            <p className="text-sm font-medium">Admin</p>
-            <p className="text-xs text-slate-500">Administrator</p>
+            <p className="text-sm font-medium">{user?.name || "User"}</p>
+            <p className="text-xs text-slate-500">{user?.email || "Account"}</p>
           </div>
+          <button
+            onClick={logout}
+            className="ml-2 text-xs text-slate-500 hover:text-red-600"
+          >
+            Logout
+          </button>
         </div>
       </div>
     </header>

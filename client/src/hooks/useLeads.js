@@ -22,7 +22,21 @@ const useLeads = () => {
   };
 
   useEffect(() => {
-    getLeads();
+    let active = true;
+    fetchLeads({ limit: 100 })
+      .then((response) => {
+        if (active) setLeads(response.data || []);
+      })
+      .catch((err) => {
+        if (active) setError(err.response?.data?.message || "Failed to fetch leads");
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
   }, []);
 
   return {

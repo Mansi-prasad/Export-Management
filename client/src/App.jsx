@@ -5,9 +5,30 @@ import Header from "./components/layout/Header";
 import Dashboard from "./pages/Dashboard";
 import LeadManagement from "./pages/LeadManagement";
 import BuyerDiscovery from "./pages/BuyerDiscovery";
+import Auth from "./pages/Auth";
+import Campaigns from "./pages/Campaigns";
+import EmailHistory from "./pages/EmailHistory";
+import Reports from "./pages/Reports";
+import Settings from "./pages/Settings";
+import { useAuth } from "./context/useAuth";
+import EmailValidation from "./pages/EmailValidation";
+
+import AIClassification from "./pages/AIClassification";
+
 
 function App() {
   const [activePage, setActivePage] = useState("Dashboard");
+  const { user, loading } = useAuth();
+
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-slate-50 text-slate-500">
+        Loading workspace...
+      </div>
+    );
+  }
+
+  if (!user) return <Auth />;
 
   return (
     <div className="min-h-screen bg-slate-50 flex">
@@ -17,18 +38,21 @@ function App() {
         <Header />
 
         <main className="p-5 md:p-8">
-          {activePage === "Dashboard" ? (
-            <Dashboard />
-          ) : activePage === "Lead Management" ? (
-            <LeadManagement />
+
+          {activePage === "Email Validation" ? (
+            <EmailValidation />
           ) : activePage === "Buyer Discovery" ? (
             <BuyerDiscovery />
+          ) : activePage === "Lead Management" ? (
+            <LeadManagement />
+          ) : activePage === "Dashboard" ? (
+            <Dashboard />
+          ) : activePage === "AI Classification" ? (
+            <AIClassification />
           ) : (
-            <div className="bg-white rounded-xl p-8 border">
-              <h2 className="text-xl font-semibold text-gray-800">
-                {activePage}
-              </h2>
-              <p className="text-gray-500 mt-2">....</p>
+            <div className="p-6">
+              <h1 className="text-xl font-semibold">{activePage}</h1>
+              <p className="text-gray-500 mt-2">This page is coming soon.</p>
             </div>
           )}
         </main>

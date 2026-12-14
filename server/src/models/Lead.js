@@ -2,6 +2,12 @@ import mongoose from "mongoose";
 
 const leadSchema = new mongoose.Schema(
   {
+    owner: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      required: true,
+      index: true,
+    },
     companyName: {
       type: String,
       required: [true, "Company name is required"],
@@ -88,8 +94,45 @@ const leadSchema = new mongoose.Schema(
       type: String,
       default: "",
     },
+    aiClassification: {
+      buyerType: {
+        type: String,
+        enum: [
+          "Importer",
+          "Retailer",
+          "Wholesaler",
+          "Distributor",
+          "Wellness Store",
+          "Other",
+        ],
+      },
+      productInterest: {
+        type: String,
+        default: "",
+      },
+      priority: {
+        type: String,
+        enum: ["High", "Medium", "Low"],
+      },
+      confidence: {
+        type: Number,
+        min: 0,
+        max: 100,
+      },
+      reasoning: {
+        type: String,
+        default: "",
+      },
+      classifiedAt: {
+        type: Date,
+      },
+      model: {
+        type: String,
+        default: "",
+      },
+    },
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
 const Lead = mongoose.model("Lead", leadSchema);

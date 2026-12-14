@@ -42,10 +42,6 @@ export const importLeads = async (req, res) => {
       });
     }
 
-    // Inspect the beginning of the uploaded CSV.
-    const csvText = req.file.buffer.toString("utf8");
-
-
     // Define the expected CSV columns.
     const csvHeaders = [
       "companyName",
@@ -77,18 +73,11 @@ export const importLeads = async (req, res) => {
         },
       });
 
-      parser.on("headers", (headers) => {
-        console.log("\nDetected CSV headers:", headers);
-      });
-
       parser
         .on("data", (row) => {
-          console.log("Parsed CSV row:", row);
           results.push(row);
         })
         .on("end", () => {
-          console.log("\nCSV parsing completed.");
-          console.log("Total parsed rows:", results.length);
           resolve(results);
         })
         .on("error", (error) => {
@@ -239,8 +228,9 @@ export const importLeads = async (req, res) => {
       const escapedCountry = country.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
       const duplicate = email
-        ? await Lead.findOne({ email })
+        ? await Lead.findOne({ email, owner: req.user._id })
         : await Lead.findOne({
+            owner: req.user._id,
             companyName: {
               $regex: `^${escapedCompanyName}$`,
               $options: "i",
@@ -266,6 +256,7 @@ export const importLeads = async (req, res) => {
       }
 
       imported.push({
+        owner: req.user._id,
         companyName,
         contactName: row.contactName || "",
         email,

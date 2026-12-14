@@ -84,8 +84,40 @@ const LeadManagement = () => {
   }, [page, search, buyerType, country, emailStatus]);
 
   useEffect(() => {
-    loadLeads();
-  }, [loadLeads]);
+    let active = true;
+    fetchLeads({
+      page,
+      limit: 10,
+      search,
+      buyerType,
+      country,
+      emailStatus,
+    })
+      .then((result) => {
+        if (!active) return;
+        setLeads(result.data || []);
+        setPagination(
+          result.pagination || {
+            totalLeads: 0,
+            totalPages: 0,
+            currentPage: 1,
+            limit: 10,
+          },
+        );
+      })
+      .catch((err) => {
+        if (active) {
+          setError(err.response?.data?.message || "Unable to load leads.");
+        }
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [page, search, buyerType, country, emailStatus]);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
