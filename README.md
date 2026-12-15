@@ -310,8 +310,4 @@ The application can be deployed using:
 - Build Command: `npm install`
 - Start Command: `npm start`
 
-Configure the required backend environment variables on Render and update CORS to allow your deployed frontend domain.
-
-For production, use persistent storage or cloud object storage for uploaded PDF attachments rather than relying on an ephemeral server filesystem.
-
 ---
