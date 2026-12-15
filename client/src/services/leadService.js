@@ -70,3 +70,55 @@ export const classifySingleLead = async (leadId) => {
 
   return response.data;
 };
+
+// Fetch leads for campaign recipient selection
+export const fetchCampaignLeads = async () => {
+  const response = await api.get("/leads", {
+    params: { page: 1, limit: 1000 },
+  });
+
+  return response.data;
+};
+
+// Email Templates
+export const fetchEmailTemplates = async () => {
+  const response = await api.get("/email-templates");
+  return response.data;
+};
+
+export const createEmailTemplate = async (data) => {
+  const response = await api.post("/email-templates", data);
+  return response.data;
+};
+
+export const updateEmailTemplate = async (id, data) => {
+  const response = await api.put(`/email-templates/${id}`, data);
+  return response.data;
+};
+
+export const deleteEmailTemplate = async (id) => {
+  const response = await api.delete(`/email-templates/${id}`);
+  return response.data;
+};
+
+// Campaigns
+export const fetchCampaigns = async () => {
+  const response = await api.get("/campaigns");
+  return response.data;
+};
+
+export const createEmailCampaign = async (formData) => {
+  const response = await api.post("/campaigns", formData);
+  return response.data;
+};
+
+export const sendEmailCampaign = async (id) => {
+  const response = await api.post(`/campaigns/${id}/send`);
+  return response.data;
+};
+
+// Email History
+export const fetchEmailHistory = async (params = {}) => {
+  const response = await api.get("/campaigns/history", { params });
+  return response.data;
+};

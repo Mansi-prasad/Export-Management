@@ -8,13 +8,13 @@ import BuyerDiscovery from "./pages/BuyerDiscovery";
 import Auth from "./pages/Auth";
 import Campaigns from "./pages/Campaigns";
 import EmailHistory from "./pages/EmailHistory";
-import Reports from "./pages/Reports";
-import Settings from "./pages/Settings";
 import { useAuth } from "./context/useAuth";
 import EmailValidation from "./pages/EmailValidation";
+import Reports from "./pages/Reports";
+import EmailTemplates from "./pages/EmailTemplates";
+import Settings from "./pages/Settings";
 
 import AIClassification from "./pages/AIClassification";
-
 
 function App() {
   const [activePage, setActivePage] = useState("Dashboard");
@@ -38,7 +38,6 @@ function App() {
         <Header />
 
         <main className="p-5 md:p-8">
-
           {activePage === "Email Validation" ? (
             <EmailValidation />
           ) : activePage === "Buyer Discovery" ? (
@@ -47,12 +46,22 @@ function App() {
             <LeadManagement />
           ) : activePage === "Dashboard" ? (
             <Dashboard />
+          ) : activePage === "Email Templates" ? (
+            <EmailTemplates />
+          ) : activePage === "Campaigns" ? (
+            <Campaigns />
+          ) : activePage === "Email History" ? (
+            <EmailHistory />
           ) : activePage === "AI Classification" ? (
             <AIClassification />
+          ) : activePage === "Reports" ? (
+            <Reports />
+          ) : activePage === "Settings" ? (
+            <Settings />
           ) : (
             <div className="p-6">
               <h1 className="text-xl font-semibold">{activePage}</h1>
-              <p className="text-gray-500 mt-2">This page is coming soon.</p>
+              <p className="mt-2 text-gray-500 dark:text-gray-400">This page is coming soon.</p>
             </div>
           )}
         </main>

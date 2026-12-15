@@ -39,7 +39,7 @@ export default function Header() {
           </div>
           <button
             onClick={logout}
-            className="ml-2 text-xs text-slate-500 hover:text-red-600"
+            className="ml-2 text-sm text-red-600 hover:text-red-600 border border-red-500 hover:bg-red-500 hover:text-white font-semibold rounded px-2 py-1 transition"
           >
             Logout
           </button>

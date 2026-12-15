@@ -1,5 +1,6 @@
-
 @import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
   font-family: Inter, system-ui, sans-serif;
@@ -7,6 +8,10 @@
   background: #f8fafc;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
+}
+
+:root.dark {
+  color-scheme: dark;
 }
 
 * {
@@ -19,6 +24,238 @@ body {
   min-height: 100vh;
 }
 
+.dark body {
+  background-color: var(--color-slate-900);
+  color: var(--color-slate-100);
+}
+
 button {
   cursor: pointer;
+}
+
+.dark input:not([type="checkbox"]):not([type="radio"]):not([class~="bg-transparent"]),
+.dark select,
+.dark textarea {
+  border-color: var(--color-slate-600);
+  background-color: var(--color-slate-800);
+  color: var(--color-slate-100);
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: var(--color-slate-400);
+}
+
+.dark input:not([type="checkbox"]):not([type="radio"]):not([class~="bg-transparent"]):focus,
+.dark select:focus,
+.dark textarea:focus {
+  border-color: #635bdb;
+}
+
+@layer components {
+  .field {
+    @apply w-full rounded-lg border border-gray-200 px-3 py-2.5 text-sm outline-none transition focus:border-[#635BDB] focus:ring-2 focus:ring-purple-100;
+  }
+
+  .field:focus {
+    border-color: #635bdb;
+    box-shadow: 0 0 0 2px rgb(99 91 219 / 12%);
+  }
+}
+
+@layer utilities {
+  .dark .bg-white {
+    background-color: var(--color-slate-800);
+  }
+
+  .dark .bg-gray-50,
+  .dark .bg-slate-50 {
+    background-color: var(--color-slate-900);
+  }
+
+  .dark .bg-gray-100,
+  .dark .bg-slate-100 {
+    background-color: var(--color-slate-700);
+  }
+
+  .dark .bg-gray-200,
+  .dark .bg-slate-200 {
+    background-color: var(--color-slate-600);
+  }
+
+  .dark .bg-blue-50 {
+    background-color: var(--color-blue-950);
+  }
+
+  .dark .bg-blue-100 {
+    background-color: var(--color-blue-900);
+  }
+
+  .dark .bg-purple-50 {
+    background-color: var(--color-purple-950);
+  }
+
+  .dark .bg-purple-100 {
+    background-color: var(--color-purple-900);
+  }
+
+  .dark .bg-green-50,
+  .dark .bg-green-100 {
+    background-color: var(--color-green-950);
+  }
+
+  .dark .bg-red-50,
+  .dark .bg-red-100 {
+    background-color: var(--color-red-950);
+  }
+
+  .dark .bg-yellow-50,
+  .dark .bg-yellow-100,
+  .dark .bg-amber-50,
+  .dark .bg-amber-100 {
+    background-color: var(--color-amber-950);
+  }
+
+  .dark .bg-orange-50 {
+    background-color: var(--color-orange-950);
+  }
+
+  .dark .bg-cyan-50 {
+    background-color: var(--color-cyan-950);
+  }
+
+  .dark .border-gray-100,
+  .dark .border-slate-100 {
+    border-color: var(--color-slate-700);
+  }
+
+  .dark .border-gray-200,
+  .dark .border-slate-200,
+  .dark .border-gray-300,
+  .dark .border-slate-300 {
+    border-color: var(--color-slate-600);
+  }
+
+  .dark .border-blue-100,
+  .dark .border-blue-200,
+  .dark .border-purple-200,
+  .dark .border-green-200,
+  .dark .border-red-100,
+  .dark .border-red-200,
+  .dark .border-yellow-200,
+  .dark .border-orange-200 {
+    border-color: var(--color-slate-700);
+  }
+
+  .dark .text-gray-800,
+  .dark .text-gray-700,
+  .dark .text-slate-800,
+  .dark .text-slate-700 {
+    color: var(--color-slate-100);
+  }
+
+  .dark .text-gray-600,
+  .dark .text-slate-600 {
+    color: var(--color-slate-300);
+  }
+
+  .dark .text-gray-500,
+  .dark .text-slate-500 {
+    color: var(--color-slate-400);
+  }
+
+  .dark .text-gray-400,
+  .dark .text-slate-400 {
+    color: var(--color-slate-500);
+  }
+
+  .dark .text-gray-300 {
+    color: var(--color-slate-500);
+  }
+
+  .dark .text-blue-500 {
+    color: var(--color-blue-300);
+  }
+
+  .dark .text-blue-600 {
+    color: var(--color-blue-400);
+  }
+
+  .dark .text-blue-700 {
+    color: var(--color-blue-300);
+  }
+
+  .dark .text-purple-600 {
+    color: var(--color-purple-400);
+  }
+
+  .dark .text-purple-700,
+  .dark .text-purple-800 {
+    color: var(--color-purple-300);
+  }
+
+  .dark .text-green-600 {
+    color: var(--color-green-400);
+  }
+
+  .dark .text-green-700,
+  .dark .text-green-800 {
+    color: var(--color-green-300);
+  }
+
+  .dark .text-cyan-600 {
+    color: var(--color-cyan-300);
+  }
+
+  .dark .text-red-600 {
+    color: var(--color-red-400);
+  }
+
+  .dark .text-red-700 {
+    color: var(--color-red-300);
+  }
+
+  .dark .text-yellow-600,
+  .dark .text-yellow-700,
+  .dark .text-amber-600,
+  .dark .text-amber-700 {
+    color: var(--color-amber-300);
+  }
+
+  .dark .text-orange-600,
+  .dark .text-orange-700,
+  .dark .text-orange-800 {
+    color: var(--color-orange-300);
+  }
+
+  .dark .hover\:bg-gray-50:hover {
+    background-color: var(--color-slate-700);
+  }
+
+  .dark .hover\:bg-blue-50:hover,
+  .dark .hover\:bg-purple-50:hover {
+    background-color: var(--color-slate-700);
+  }
+
+  .dark .hover\:bg-red-50:hover {
+    background-color: var(--color-red-950);
+  }
+}
+
+.dark .recharts-cartesian-grid line,
+.dark .recharts-cartesian-axis-line,
+.dark .recharts-cartesian-axis-tick-line {
+  stroke: var(--color-slate-600);
+}
+
+.dark .recharts-cartesian-axis-tick-value,
+.dark .recharts-legend-item-text {
+  fill: var(--color-slate-300);
+  color: var(--color-slate-300);
+}
+
+.dark .recharts-default-tooltip {
+  border-color: var(--color-slate-600) !important;
+  background-color: var(--color-slate-800) !important;
+  color: var(--color-slate-100);
 }

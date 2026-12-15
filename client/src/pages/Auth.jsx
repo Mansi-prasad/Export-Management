@@ -38,25 +38,25 @@ export default function Auth({ initialMode = "login" }) {
   };
 
   return (
-    <main className="min-h-screen bg-slate-950 flex items-center justify-center p-4">
+    <main className="flex min-h-screen items-center justify-center bg-slate-50 p-4 dark:bg-slate-950">
       <div className="w-full max-w-md">
-        <div className="text-center text-white mb-8">
+        <div className="mb-8 text-center text-slate-800 dark:text-white">
           <div className="inline-flex bg-blue-600 p-3 rounded-xl mb-4">
             <Globe size={28} />
           </div>
           <h1 className="text-3xl font-bold">ExportFlow</h1>
-          <p className="text-slate-400 mt-2">Buyer Management Workspace</p>
+          <p className="mt-2 text-slate-500 dark:text-slate-400">Buyer Management Workspace</p>
         </div>
 
         <form
           onSubmit={handleSubmit}
-          className="bg-white rounded-2xl p-6 sm:p-8 shadow-xl space-y-5"
+          className="space-y-5 rounded-2xl bg-white p-6 shadow-xl dark:bg-slate-800 sm:p-8"
         >
           <div>
-            <h2 className="text-xl font-bold text-slate-800">
+            <h2 className="text-xl font-bold text-slate-800 dark:text-white">
               {mode === "login" ? "Welcome back" : "Create your account"}
             </h2>
-            <p className="text-sm text-slate-500 mt-1">
+            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
               {mode === "login"
                 ? "Sign in to manage your buyer pipeline."
                 : "Start organizing international buyer leads."}
@@ -71,7 +71,7 @@ export default function Auth({ initialMode = "login" }) {
 
           {mode === "register" && (
             <label className="block">
-              <span className="text-sm font-medium text-slate-700">Full name</span>
+              <span className="text-sm font-medium text-slate-700 dark:text-slate-200">Full name</span>
               <div className="mt-1 relative">
                 <User size={18} className="absolute left-3 top-3 text-slate-400" />
                 <input
@@ -88,7 +88,7 @@ export default function Auth({ initialMode = "login" }) {
           )}
 
           <label className="block">
-            <span className="text-sm font-medium text-slate-700">Email address</span>
+            <span className="text-sm font-medium text-slate-700 dark:text-slate-200">Email address</span>
             <div className="mt-1 relative">
               <Mail size={18} className="absolute left-3 top-3 text-slate-400" />
               <input
@@ -105,7 +105,7 @@ export default function Auth({ initialMode = "login" }) {
           </label>
 
           <label className="block">
-            <span className="text-sm font-medium text-slate-700">Password</span>
+            <span className="text-sm font-medium text-slate-700 dark:text-slate-200">Password</span>
             <div className="mt-1 relative">
               <LockKeyhole size={18} className="absolute left-3 top-3 text-slate-400" />
               <input
@@ -137,7 +137,7 @@ export default function Auth({ initialMode = "login" }) {
                 : "Create account"}
           </button>
 
-          <p className="text-center text-sm text-slate-600">
+          <p className="text-center text-sm text-slate-600 dark:text-slate-300">
             {mode === "login" ? "New to ExportFlow?" : "Already have an account?"}{" "}
             <button type="button" onClick={switchMode} className="text-blue-600 font-medium">
               {mode === "login" ? "Create account" : "Sign in"}

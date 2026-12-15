@@ -10,7 +10,6 @@ import campaignRoutes from "./routes/campaignRoutes.js";
 import emailValidationRoutes from "./routes/emailValidationRoutes.js";
 import aiClassificationRoutes from "./routes/aiClassificationRoutes.js";
 import emailTemplateRoutes from "./routes/emailTemplateRoutes.js";
-import campaignRoutes from "./routes/campaignRoutes.js";
 
 import connectDB from "./config/db.js";
 

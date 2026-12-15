@@ -40,6 +40,9 @@ const getLeadArray = (response) => {
   return candidates.find(Array.isArray) || [];
 };
 
+const getApiErrorMessage = (error, fallback) =>
+  error.response?.data?.error || error.response?.data?.message || fallback;
+
 const getPriorityClass = (priority) => {
   switch (priority) {
     case "High":
@@ -151,12 +154,14 @@ export default function AIClassification() {
       setMessage(response.message || "Bulk classification completed.");
 
       await loadLeads();
+
+      const failedResult = response.results?.find((result) => !result.success);
+      if (failedResult) {
+        setError(failedResult.message || "Some leads could not be classified.");
+      }
     } catch (err) {
       console.error("Bulk classification failed:", err);
-      setError(
-        err.response?.data?.message ||
-          "Bulk classification failed. Please try again."
-      );
+      setError(getApiErrorMessage(err, "Bulk classification failed. Please try again."));
     } finally {
       setBulkLoading(false);
     }
@@ -177,10 +182,7 @@ export default function AIClassification() {
       await loadLeads();
     } catch (err) {
       console.error("Individual classification failed:", err);
-      setError(
-        err.response?.data?.message ||
-          "Unable to classify this lead."
-      );
+      setError(getApiErrorMessage(err, "Unable to classify this lead."));
     } finally {
       setClassifyingId(null);
     }

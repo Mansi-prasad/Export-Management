@@ -25,7 +25,7 @@ const menuItems = [
 
 export default function Sidebar({ activePage, setActivePage }) {
   return (
-    <aside className="w-64 min-h-screen bg-slate-900 text-white flex flex-col">
+    <aside className="sticky top-0 flex h-screen w-64 shrink-0 self-start flex-col overflow-y-auto bg-slate-900 text-white">
       <div className="h-20 flex items-center gap-3 px-6 border-b border-slate-700">
         <div className="bg-blue-600 p-2 rounded-lg">
           <Globe size={23} />

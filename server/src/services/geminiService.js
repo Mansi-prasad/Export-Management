@@ -1,11 +1,5 @@
 import { GoogleGenAI } from "@google/genai";
 
-const ai = new GoogleGenAI({
-  apiKey: process.env.GEMINI_API_KEY,
-});
-
-const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
-
 const allowedBuyerTypes = [
   "Importer",
   "Retailer",
@@ -18,9 +12,14 @@ const allowedBuyerTypes = [
 const allowedPriorities = ["High", "Medium", "Low"];
 
 export const classifyBuyerWithAI = async (lead) => {
-  if (!process.env.GEMINI_API_KEY) {
+  const apiKey = process.env.GEMINI_API_KEY;
+
+  if (!apiKey) {
     throw new Error("GEMINI_API_KEY is missing in the server environment.");
   }
+
+  const ai = new GoogleGenAI({ apiKey });
+  const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
 
   const prompt = `
 You are an export buyer research assistant.
